@@ -1,51 +1,60 @@
-# IC2026 Cartoon Image Processing IP
+# IC2026 自主漫画化图像处理 IP
 
-This repository contains the team-developed RTL implementation of the
-cartoon/image-processing accelerator submitted for IC2026.
+本仓库包含 IC2026 参赛项目中由团队自行设计和实现的漫画化/图像处理
+RTL 加速 IP，以及与该 IP 对应的 Verilog 仿真测试文件。
 
-## Scope
+## 公开范围
 
-The public release is intentionally limited to the self-developed image IP
-and its focused simulation testbenches. It does not contain the contest
-company's platform files, board manuals, pin maps, schematics, processor core,
-SoC interconnect, vendor-generated Vivado files, camera initialization tables,
-or any competition submission package.
+本公开版本仅包含团队自研的图像处理 IP 和针对性的仿真验证代码，不包含：
 
-## Contents
+- 赛事企业或远程实验平台提供的工程文件；
+- 实验箱说明书、原理图、引脚表和器件手册；
+- 处理器核、SoC 总线互连和其他已有基础 IP；
+- Vivado 生成的工程、网表、比特流和缓存文件；
+- 摄像头厂商示例中的初始化数据；
+- 任何比赛提交包、评测日志或平台内部资料。
 
-* `rtl/cartoon/`: AXI-register image accelerator, frame engine, frame buffers,
-  and the standalone wrapper.
-* `sim/cartoon/`: focused Verilog testbenches for the accelerator and frame
-  engine.
-* `docs/`: public interface and verification notes.
+## 目录说明
 
-## Integration boundary
+- `rtl/cartoon/`：AXI 寄存器接口图像加速器、帧处理引擎、帧缓冲和独立封装模块；
+- `sim/cartoon/`：图像加速器和帧处理引擎的 Verilog 仿真测试文件；
+- `docs/`：公开接口说明和验证范围说明；
+- `LICENSE`：本仓库团队自研文件的许可证；
+- `THIRD_PARTY_NOTICES.md`：第三方依赖和平台内容的边界说明。
 
-`cartoon_soc_accel` is the integration-facing module. A host system supplies
-the AXI-Lite-like register transactions, frame upload signals, optional camera
-frame signals, and display read address. The host system is responsible for
-clock/reset generation, board I/O, CPU, interconnect, memory mapping, and
-vendor primitives.
+## 集成边界
 
-The original full system used third-party or platform-provided components.
-Those components are deliberately omitted here; obtain them from their
-respective upstream or authorized distribution channels.
+`cartoon_soc_accel` 是面向系统集成的模块。主系统需要提供 AXI 类寄存器
+访问、图像帧上传信号、可选的摄像头帧信号和显示读地址。
 
-## Verification
+时钟与复位、板级输入输出、CPU、总线互连、地址映射、存储器和厂商原语
+由集成方负责。本仓库不包含这些平台相关实现。
 
-The testbenches are plain Verilog and exercise register identification,
-capability reporting, frame upload, processing start, and frame-engine
-completion. Simulator-specific commands are intentionally not tied to a
-particular vendor installation.
+原始完整工程使用过第三方或平台提供的组件。为避免混入企业提供内容，
+这些组件已从本公开仓库中排除；如需集成，请从对应的上游或授权渠道获取，
+并遵守其原始版权和许可证要求。
 
-## License
+## 验证范围
 
-Team-authored files in this repository are released under the MIT License;
-see `LICENSE`. This license applies only to files authored by the team and
-does not grant rights to omitted third-party or platform components.
+公开测试文件使用普通 Verilog 编写，覆盖以下内容：
 
-## Attribution
+- IP 标识和版本寄存器读取；
+- 能力信息读取；
+- 图像帧上传；
+- 图像处理启动和完成；
+- 帧处理引擎的九种模式基本检查。
 
-See `THIRD_PARTY_NOTICES.md` for the boundary between team-authored code and
-omitted dependencies. Copyright notices in any future imported dependency
-must be retained and its license followed.
+测试文件不依赖特定厂商的 Vivado 工程。使用哪一种 Verilog 仿真器，
+由下游集成方根据自己的环境决定。
+
+## 许可证
+
+本仓库中由团队编写的文件采用 MIT License，详见 `LICENSE`。
+该许可证只适用于本仓库实际存放的团队自研文件，不授予任何被省略的
+第三方组件、企业平台文件或厂商资料的使用权。
+
+## 归属与第三方声明
+
+请阅读 `THIRD_PARTY_NOTICES.md`，了解团队自研代码与被省略的第三方、
+企业平台内容之间的边界。今后如引入其他依赖，必须保留其版权声明，
+并遵守对应许可证。
